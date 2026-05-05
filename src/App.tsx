@@ -233,19 +233,6 @@ export default function App() {
             <p className="text-xl md:text-2xl leading-relaxed font-medium max-w-xl">
               Interested in Visual Communication, Poster Design, <span className="bg-retro-yellow px-1 font-bold">Social Media Content Creation</span>, and Editorial Layouts.
             </p>
-            <button 
-              onClick={() => {
-                try {
-                  window.print();
-                } catch (e) {
-                  alert("To print or save as PDF, please open the application in a 'New Tab' using the icon in the top right corner of the preview!");
-                }
-              }}
-              className="no-print w-fit flex items-center gap-3 bg-retro-brown text-retro-pink hover:bg-retro-coral hover:text-white px-4 py-2 retro-border border-retro-brown transition-colors cursor-pointer group"
-            >
-              <span className="font-display italic text-sm">Get a pocket-pdf version of this portfolio!</span>
-              <Monitor className="w-4 h-4 group-hover:scale-110 transition-transform" />
-            </button>
           </motion.div>
 
           <motion.div 
@@ -1362,19 +1349,6 @@ export default function App() {
                 <span className="font-display font-bold text-xl italic">Instagram</span>
                 <Instagram className="w-6 h-6 group-hover:rotate-12 transition-transform" />
               </a>
-              <button 
-                onClick={() => {
-                  try {
-                    window.print();
-                  } catch (e) {
-                    alert("To print or save as PDF, please open the application in a 'New Tab' using the icon in the top right corner of the preview!");
-                  }
-                }}
-                className="group flex-1 max-w-xs flex items-center justify-between bg-retro-coral text-white px-8 py-5 retro-border border-retro-brown hover:bg-retro-brown hover:text-retro-pink transition-colors cursor-pointer"
-              >
-                <span className="font-display font-bold text-xl italic">Get PDF version!</span>
-                <Monitor className="w-6 h-6 group-hover:scale-110 transition-transform" />
-              </button>
             </div>
 
           <div className="flex flex-col items-center gap-8 mt-12 z-10 w-full">
