@@ -8,7 +8,6 @@ import {
   Instagram, 
   Mail, 
   Layers, 
-  Layout, 
   Youtube, 
   Sparkles, 
   BookOpen, 
@@ -45,9 +44,8 @@ export default function App() {
   };
 
   const posterData = [
-    { id: 1, title: "Bricks Blitz", project: "HALL 10 SIA", img: "/poster1.png" },
-    { id: 2, title: "Neon Grids Study", project: "Digital Brutalism", img: "https://picsum.photos/800/1131?grayscale&random=51" },
-    { id: 3, title: "CityU Life Series", project: "Campus Social", img: "https://picsum.photos/800/1131?grayscale&random=52" },
+    { id: 1, title: "Bricks Blitz", project: "HALL 10 STUDENT-INITIATED ACTIVITY", img: "/poster1.png" },
+    { id: 3, title: "Nobel Billiard", project: "UPH COLLEGE STUDENT SOCIETY", img: "/poster2.png" },
   ];
 
   const permisiThumbnails = [
@@ -60,10 +58,34 @@ export default function App() {
   ];
 
   const gigascienceThumbnails = [
-    { id: 1, img: "/thumbnail_gigascience1.png", title: "Social Media Strategy", url: "https://www.youtube.com/@GigaScienceJournal/videos" },
-    { id: 2, img: "/thumbnail_gigascience2.png", title: "Scientific Outreach", url: "https://www.youtube.com/@GigaScienceJournal/videos" },
-    { id: 3, img: "/thumbnail_gigascience3.png", title: "Engagement Analysis", url: "https://www.youtube.com/@GigaScienceJournal/videos" },
-    { id: 4, img: "/thumbnail_gigascience4.png", title: "Editorial Excellence", url: "https://www.youtube.com/@GigaScienceJournal/videos" },
+    { 
+      id: 1, 
+      img: "/thumbnail_gigascience1.png", 
+      title: "Social Media Strategy", 
+      url: "https://www.youtube.com/@GigaScienceJournal/videos",
+      description: "Developed a standardized thumbnail system for GigaScience Press’s YouTube channel, strengthening visual consistency across a growing library of research-driven video content and reinforcing brand recognition within a highly specialized scientific publishing space."
+    },
+    { 
+      id: 2, 
+      img: "/thumbnail_gigascience2.png", 
+      title: "Scientific Outreach", 
+      url: "https://www.youtube.com/@GigaScienceJournal/videos",
+      description: "Designed a clearer visual gateway for GigaScience Press’s video output, helping complex scientific topics feel more accessible, legible, and immediately identifiable for digital audiences engaging with open science content."
+    },
+    { 
+      id: 3, 
+      img: "/thumbnail_gigascience3.png", 
+      title: "Engagement Analysis", 
+      url: "https://www.youtube.com/@GigaScienceJournal/videos",
+      description: "Built with YouTube viewing behavior in mind, the system prioritizes instant readability, stronger focal hierarchy, and recognizable thumbnail structure to support discovery across interviews, talks, and research features."
+    },
+    { 
+      id: 4, 
+      img: "/thumbnail_gigascience4.png", 
+      title: "Editorial Excellence", 
+      url: "https://www.youtube.com/@GigaScienceJournal/videos",
+      description: "Created a more unified editorial visual language for a major scientific publisher’s YouTube presence, bringing greater precision, coherence, and professionalism to the presentation of high-value research content."
+    },
   ];
 
   const magazineSpreads = [
@@ -152,13 +174,22 @@ export default function App() {
     { id: 9, previewSrc: "/ANMP0277.jpg", fullSrc: "/ANMP0277.jpg", alt: "VN_ARC_09", x: "42%", y: "70%", rotate: -1, size: "w-40 md:w-48", width: 400, height: 400 },
   ];
 
+  const strategyData = [
+    { id: 'permisi', label: 'PERMISI', context: 'PERMISI // MULTIMEDIA_LOG', color: 'bg-retro-pink', title: 'Context: Multimedia & Documentation Coordination', content: "Part of the PERMISI Executive Committee (Multimedia & Documentation). Built the thumbnail templates, edited the videos, added subtitles, and wrangled footage from the talents." },
+    { id: 'gs1', label: 'STRATEGY', context: 'GIGASCIENCE // ARCHIVE_REPORT', color: 'bg-retro-yellow', title: 'Analysis: Social Media Visual Strategy', content: "Developed a standardized thumbnail system for GigaScience Press’s YouTube channel, strengthening visual consistency across a growing library of research-driven video content and reinforcing brand recognition within a highly specialized scientific publishing space." },
+    { id: 'gs2', label: 'OUTREACH', context: 'GIGASCIENCE // ARCHIVE_REPORT', color: 'bg-retro-coral', title: 'Analysis: Scientific Outreach Gateways', content: "Designed a clearer visual gateway for GigaScience Press’s video output, helping complex scientific topics feel more accessible, legible, and immediately identifiable for digital audiences engaging with open science content." },
+    { id: 'gs3', label: 'ANALYSIS', context: 'GIGASCIENCE // ARCHIVE_REPORT', color: 'bg-retro-brown', title: 'Analysis: Engagement & Behavior Patterns', content: "Built with YouTube viewing behavior in mind, the system prioritizes instant readability, stronger focal hierarchy, and recognizable thumbnail structure to support discovery across interviews, talks, and research features." },
+    { id: 'gs4', label: 'EXCELLENCE', context: 'GIGASCIENCE // ARCHIVE_REPORT', color: 'bg-retro-cream', title: 'Analysis: Editorial Visual Excellence', content: "Created a more unified editorial visual language for a major scientific publisher’s YouTube presence, bringing greater precision, coherence, and professionalism to the presentation of high-value research content." }
+  ];
+
+  const [activeStrategyFolder, setActiveStrategyFolder] = useState('permisi');
   const [expandedProject, setExpandedProject] = useState<(typeof projects[0] & { secondaryImage?: string }) | null>(null);
   const [selectedSnippet, setSelectedSnippet] = useState<{id: number, img: string, title: string, isHD?: boolean} | null>(null);
   const vietnamConstraintsRef = useRef(null);
 
   return (
     <div className="min-h-screen text-retro-brown flex flex-col items-center selection:bg-retro-coral/30 relative overflow-x-hidden">
-      
+
       {/* PRINT-ONLY HEADER */}
       <div className="hidden print:flex flex-col gap-2 border-b-2 border-retro-brown pb-6 mb-12 w-full max-w-7xl px-16">
         <h1 className="font-display text-4xl italic font-bold">Vladya Netania Tuwo</h1>
@@ -188,7 +219,7 @@ export default function App() {
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="flex flex-col gap-8 max-w-2xl text-center md:text-left"
+            className="flex flex-col gap-8 max-w-2xl text-left items-start"
           >
             <div className="flex items-center justify-center md:justify-start gap-3">
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest bg-retro-coral text-white px-3 py-1 retro-border-thin rounded-sm">
@@ -318,10 +349,6 @@ export default function App() {
               </div>
             </div>
           </div>
-          <div className="mt-8 pt-4 border-t-2 border-retro-brown flex justify-between items-center bg-retro-orange text-white -mx-5 md:-mx-8 -mb-5 md:-mb-8 px-5 md:px-8 py-3">
-             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]">Status: Ready</span>
-             <div className="w-2.5 h-2.5 bg-white rounded-full animate-pulse" />
-          </div>
         </RetroWindow>
       </section>
 
@@ -335,7 +362,22 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* PRINT-ONLY POSTER GRID */}
+          <div className="hidden print:grid grid-cols-2 gap-8 mb-8">
+            {posterData.map((poster) => (
+              <div key={poster.id} className="flex flex-col gap-4 break-inside-avoid">
+                 <div className="flex flex-col gap-1 border-b-2 border-retro-brown pb-2">
+                    <span className="font-mono text-[9px] font-black uppercase tracking-widest text-retro-coral">{poster.project}</span>
+                    <h3 className="font-display text-xl font-bold italic">{poster.title}</h3>
+                 </div>
+                 <div className="aspect-[210/297] bg-white retro-border shadow-sm overflow-hidden">
+                    <img src={poster.img} className="w-full h-full object-contain" referrerPolicy="no-referrer" />
+                 </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 no-print">
             <div className="md:col-span-2">
               <RetroWindow className="h-full" title="PREVIEW_RENDER.JPG" headerColor="bg-retro-coral">
                 <div className="flex flex-col items-center justify-center p-4 md:p-8 bg-retro-coral/5 min-h-[500px]">
@@ -384,7 +426,7 @@ export default function App() {
                   </div>
 
                   {/* NAV CONTROLS */}
-                  <div className="flex gap-4 mt-8">
+                  <div className="flex gap-4 mt-8 no-print">
                     <button 
                       onClick={() => setPosterIndex(prev => (prev === 0 ? posterData.length - 1 : prev - 1))}
                       className="px-4 py-2 bg-white retro-border text-[10px] font-mono font-bold uppercase hover:bg-retro-coral hover:text-white transition-all shadow-sm active:translate-y-0.5"
@@ -408,18 +450,44 @@ export default function App() {
             </div>
             <div className="flex flex-col gap-6">
               <RetroWindow className="flex-1" title="TECHNICAL_DETAILS" headerColor="bg-retro-yellow">
-                <div className="flex flex-col gap-4">
-                  <p className="text-[10px] font-mono leading-tight uppercase font-bold text-retro-coral">
-                    // DESIGN_ARCHITECTURE
-                  </p>
-                  <p className="text-[11px] font-medium leading-relaxed opacity-90 border-l-2 border-retro-coral pl-3">
-                    Exploration of modular grid systems combined with expressive typography to create high-impact visual hierarchies.
-                  </p>
-                  <div className="grid grid-cols-4 gap-1 h-3 mt-2">
-                    <div className="bg-retro-brown" />
-                    <div className="bg-retro-coral" />
-                    <div className="bg-retro-yellow" />
-                    <div className="bg-white border-2 border-retro-brown" />
+                <div className="flex flex-col gap-4 p-4">
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      "visual hierarchy",
+                      "composition and spacing",
+                      "image integration",
+                      "brand consistency",
+                      "editorial-style layout",
+                      "promotional design",
+                      "audience-directed storytelling",
+                      "poster communication"
+                    ].map(item => (
+                      <span key={item} className="px-2 py-1 bg-white border border-retro-brown/20 rounded-full text-[10px] font-mono font-bold text-retro-brown/60 lowercase italic">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-col gap-4 border-t border-retro-brown/10 pt-4">
+                    <p className="text-[10px] font-mono leading-tight uppercase font-bold text-retro-coral tracking-[0.1em]">
+                      // DESIGN_ARCHITECTURE
+                    </p>
+                    <p className="text-xs font-medium leading-relaxed text-retro-brown/80 border-l-2 border-retro-coral pl-3 text-balance italic">
+                      BRICKS BLITZ is a fun, hands-on resident event, and this energy is translated into the poster through playful imagery, bold typography, and a lively layout that captures the excitement of building together.
+                    </p>
+                    <div className="flex flex-col gap-3 pt-1">
+                       <p className="text-[10px] font-mono leading-tight uppercase font-bold text-retro-brown bg-retro-yellow px-2 py-1 w-fit">
+                         // VISUAL_IDENTITY
+                       </p>
+                       <p className="text-xs font-medium leading-relaxed opacity-90 border-l border-retro-yellow pl-3 text-balance italic">
+                         A memorable Instagram post needs a recognizable visual identity. This design combines texture, typography, and structure to create something that feels distinctive while still cohesive with the feed.
+                       </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 gap-1 h-3 mt-1">
+                    <div className="bg-retro-brown shadow-sm" />
+                    <div className="bg-retro-coral shadow-sm" />
+                    <div className="bg-retro-yellow shadow-sm" />
+                    <div className="bg-white border-2 border-retro-brown shadow-sm" />
                   </div>
                 </div>
               </RetroWindow>
@@ -451,14 +519,13 @@ export default function App() {
                        </div>
                        <Circle className="w-4 h-4 opacity-20" />
                     </div>
-                    <div className="aspect-square bg-retro-cream retro-border-thin overflow-hidden relative group">
+                    <div className="aspect-[4/5] bg-retro-cream retro-border-thin overflow-hidden relative group">
                       <img 
-                        src={id === 1 ? "/poster1.png" : "https://picsum.photos/800/800?grayscale&random=99"} 
+                        src={id === 1 ? "/insta_mock1.png" : "/insta_mock2.png"} 
                         className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" 
                         alt="Instagram Post" 
                         referrerPolicy="no-referrer"
                       />
-                      <div className="absolute top-3 right-3 bg-retro-yellow px-2 py-1 font-mono text-[7px] font-black shadow-sm rotate-6">@INSTA_REF</div>
                     </div>
                     <div className="flex justify-between items-center py-1">
                        <div className="flex gap-4">
@@ -479,21 +546,29 @@ export default function App() {
 
             <div className="flex flex-col gap-6">
               <RetroWindow title="INSTAGRAM_STRATEGY" headerColor="bg-retro-coral">
-                <div className="flex flex-col gap-6">
-                  <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-8">
+                  <div className="flex flex-col gap-4">
                     <p className="text-[10px] font-mono leading-tight uppercase font-bold text-retro-pink bg-retro-brown px-3 py-1 w-fit">
-                      // ASSET_TREATMENT
+                      // FEED COHESION
                     </p>
-                    <p className="text-xs font-medium leading-relaxed opacity-90 border-l-2 border-retro-coral pl-3">
-                      High-grain textures and Brutalist layouts adapted for 1:1 and 4:5 ratios. Color stories are balanced for feed cohesion.
+                    <p className="text-xs font-medium leading-relaxed opacity-90 border-l-2 border-retro-coral pl-3 text-balance">
+                      A strong Instagram presence depends on visual consistency across the feed. This design uses a controlled color story and balanced composition so the post feels intentional even at a glance.
                     </p>
                   </div>
-                  <div className="flex flex-col gap-3">
+                  <div className="flex flex-col gap-4">
                     <p className="text-[10px] font-mono leading-tight uppercase font-bold text-retro-pink bg-retro-brown px-3 py-1 w-fit">
-                      // ENGAGEMENT_FOCUS
+                      // AUDIENCE-AWARE DESIGN
                     </p>
-                    <p className="text-xs font-medium leading-relaxed opacity-90 border-l-2 border-retro-coral pl-3">
-                      Typographic focal points centered for mobile thumbnail readability. High contrast used to break the infinite scroll.
+                    <p className="text-xs font-medium leading-relaxed opacity-90 border-l-2 border-retro-coral pl-3 text-balance">
+                      Good Instagram design is not just about looking polished — it also reflects an understanding of the audience, platform behavior, and what kind of visuals are most likely to hold attention.
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-4">
+                    <p className="text-[10px] font-mono leading-tight uppercase font-bold text-retro-pink bg-retro-brown px-3 py-1 w-fit">
+                      // ALGORITHM-FRIENDLY CLARITY
+                    </p>
+                    <p className="text-xs font-medium leading-relaxed opacity-90 border-l-2 border-retro-coral pl-3 text-balance">
+                      Posts that perform well often balance beauty with clarity. This layout keeps the message immediate, the hierarchy strong, and the design easy to read within seconds.
                     </p>
                   </div>
                 </div>
@@ -522,8 +597,8 @@ export default function App() {
           </div>
           
           <div className="flex flex-col gap-10">
-            {ytTab === 'thumbnails' ? (
-              <>
+            {/* THUMBNAILS SECTION - Print reveals both categories */}
+            <div className={`flex flex-col gap-10 ${ytTab === 'thumbnails' ? 'block' : 'hidden print:block'}`}>
                   <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-2">
                     <div className="max-w-xl text-center md:text-left">
                       <h2 className="font-display text-4xl mb-3 italic flex items-center justify-center md:justify-start gap-3">
@@ -535,13 +610,13 @@ export default function App() {
                       </p>
                     </div>
                     
-                    <div className="relative">
+                    <div className="relative no-print">
                       {/* Interaction Hint */}
                       <motion.div 
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 2, duration: 1 }}
-                        className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap bg-retro-coral text-white px-3 py-1 font-mono text-[9px] font-bold rounded-sm shadow-lg pointer-events-none z-10"
+                        className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap bg-retro-coral text-white px-3 py-1 font-mono text-[9px] font-bold rounded-sm shadow-lg pointer-events-none z-10 no-print"
                       >
                         [SELECT A CATEGORY]
                         <div className="absolute top-full left-1/2 -translate-x-1/2 border-x-[6px] border-x-transparent border-t-[6px] border-t-retro-coral" />
@@ -565,8 +640,9 @@ export default function App() {
                       </div>
                     </div>
                   </div>
-                {thumbnailCategory === 'permisi' ? (
-                  <div className="flex flex-col gap-6">
+
+                {/* PERMISI Sub-section */}
+                <div className={`flex flex-col gap-6 ${thumbnailCategory === 'permisi' ? 'block' : 'hidden print:block'} print:mt-8`}>
                     <div className="bg-retro-pink/20 p-4 retro-border-thin rounded-sm">
                       <p className="font-mono text-[10px] font-bold text-black uppercase tracking-widest text-center">
                         Part of the PERMISI Executive Committee (Multimedia & Documentation). Built the thumbnail templates, edited the videos, added subtitles, and wrangled footage from the talents. Click for details and links to the video!
@@ -581,7 +657,7 @@ export default function App() {
                             id: item.id + 100,
                             title: item.title,
                             description: "Social media asset designed for Permisi Diaries.",
-                            tools: ["CapCut", "Photoshop", "Collage"],
+                            tools: ["Capcut", "Canva", "Pinterest"],
                             imageUrl: item.img,
                             category: 'social',
                             details: "A high-energy collage style thumbnail designed to capture the authentic, messy, and fun vibes of student life. Uses multi-layered assets and vibrant color stories.",
@@ -598,15 +674,17 @@ export default function App() {
                             alt={item.title} 
                             referrerPolicy="no-referrer" 
                           />
-                          <div className="absolute inset-x-0 bottom-0 bg-retro-brown/95 text-retro-pink p-2 font-mono text-[8px] font-bold text-center translate-y-full group-hover:translate-y-0 transition-transform backdrop-blur-md">
+                          <div className="absolute inset-x-0 bottom-0 bg-retro-brown/95 text-retro-pink p-2 font-mono text-[8px] font-bold text-center translate-y-full group-hover:translate-y-0 transition-transform backdrop-blur-md no-print">
                             {`ASSET_PERMISI_0${item.id}.PNG`}
                           </div>
+                          <div className="hidden print:block absolute bottom-0 left-0 bg-retro-brown text-white text-[7px] px-1">{item.title}</div>
                         </motion.div>
                       ))}
                     </div>
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-6">
+                </div>
+
+                {/* GIGASCIENCE Sub-section */}
+                <div className={`flex flex-col gap-6 ${thumbnailCategory === 'gigascience' ? 'block' : 'hidden print:block'} print:mt-12 print:break-before-page`}>
                     <div className="bg-retro-brown/5 p-4 retro-border-thin rounded-sm flex flex-col gap-6">
                       {/* GIGASCIENCE CONTEXT BANNER - Stable Aspect Ratio */}
                       <div className="w-full max-w-4xl mx-auto retro-border shadow-md overflow-hidden bg-white aspect-video md:aspect-[16/7] group relative">
@@ -628,7 +706,7 @@ export default function App() {
                     </div>
 
                     {/* SECTION DIVIDER */}
-                    <div className="flex items-center gap-4 py-4">
+                    <div className="flex items-center gap-4 py-4 no-print">
                       <div className="h-[2px] flex-1 bg-retro-brown/10" />
                       <span className="font-mono text-[9px] font-black uppercase tracking-[0.3em] text-retro-coral bg-white px-4 py-1 retro-border shadow-sm">
                         CLOSE-UP_ARCHIVE
@@ -644,11 +722,11 @@ export default function App() {
                           onClick={() => setExpandedProject({
                             id: item.id + 200,
                             title: item.title,
-                            description: "Corporate scientific asset for GigaScience Journal.",
+                            description: item.description || "Corporate scientific asset for GigaScience Journal.",
                             tools: ["Illustrator", "InDesign", "Grid"],
                             imageUrl: item.img,
                             category: 'editorial',
-                            details: "A refined visual system developed for scientific dissemination. This approach prioritizes structural clarity, typographic precision, and brand alignment within a corporate scientific framework.",
+                            details: item.description || "A refined visual system developed for scientific dissemination. This approach prioritizes structural clarity, typographic precision, and brand alignment within a corporate scientific framework.",
                             videoUrl: item.url
                           })}
                           className="aspect-video bg-retro-cream retro-border rounded-sm overflow-hidden shadow-sm relative group cursor-pointer"
@@ -662,7 +740,7 @@ export default function App() {
                             alt={item.title} 
                             referrerPolicy="no-referrer" 
                           />
-                          <div className="absolute top-2 left-2 bg-retro-brown text-white px-2 py-0.5 font-mono text-[9px] font-bold z-10">
+                          <div className="absolute top-2 left-2 bg-retro-brown text-white px-2 py-0.5 font-mono text-[9px] font-bold z-10 no-print">
                             {`GS_ARCHIVE_0${item.id}`}
                           </div>
                           <div className="absolute inset-0 flex items-center justify-center bg-retro-coral/90 opacity-0 group-hover:opacity-100 transition-opacity z-20 text-center px-4">
@@ -671,17 +749,98 @@ export default function App() {
                         </motion.div>
                       ))}
                     </div>
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="flex flex-col gap-8 py-4">
-                 <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <p className="font-mono text-xs opacity-40 uppercase tracking-[0.3em]">Analysis Module Offline</p>
-                    <p className="text-sm italic mt-2 opacity-60">Strategy data is current being re-indexed for better performance.</p>
+                </div>
+            </div>
+
+            {/* ANALYSIS Section - Strategy Folders */}
+            <div className={`flex flex-col gap-0 py-4 ${ytTab === 'analysis' ? 'block' : 'hidden print:block'}`}>
+                 {/* Folder Tabs Container */}
+                 <div className="flex flex-wrap items-end px-2 md:px-0 gap-1 mb-[-2px] relative z-20 no-print">
+                   {strategyData.map((tab) => (
+                     <button
+                       key={tab.id}
+                       onClick={() => setActiveStrategyFolder(tab.id)}
+                       className={`group relative px-4 md:px-6 py-2 transition-all cursor-pointer overflow-hidden ${
+                         activeStrategyFolder === tab.id 
+                           ? 'z-30' 
+                           : 'hover:z-10'
+                       }`}
+                     >
+                       {/* Tab Shape Background */}
+                       <div className={`absolute inset-0 transition-colors ${
+                         activeStrategyFolder === tab.id 
+                           ? 'bg-white border-t-2 border-x-2 border-retro-brown' 
+                           : 'bg-retro-brown/10 border-t-2 border-x-2 border-transparent hover:bg-retro-brown/20'
+                       }`} 
+                       style={{ borderRadius: '12px 12px 0 0' }} />
+                       
+                       {/* Tab Label */}
+                       <span className={`relative z-10 font-mono text-[9px] md:text-[10px] font-black uppercase tracking-widest ${
+                         activeStrategyFolder === tab.id ? 'text-retro-brown' : 'text-retro-brown/40 group-hover:text-retro-brown/60'
+                       }`}>
+                         {tab.label}
+                       </span>
+                     </button>
+                   ))}
                  </div>
-              </div>
-            )}
+                 
+                 {/* Folder Content Panel */}
+                 <div className="bg-white border-2 border-retro-brown p-8 md:p-12 shadow-[4px_4px_0px_#3D2B1F] relative z-10 min-h-[300px] flex flex-col justify-center no-print">
+                    {/* Interior "Document" marks */}
+                    <div className="absolute top-4 right-6 font-mono text-[8px] opacity-20 select-none">
+                      REF_ID: {activeStrategyFolder.toUpperCase()}_STRATEGY_026
+                    </div>
+                    
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeStrategyFolder}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 10 }}
+                        transition={{ duration: 0.25 }}
+                        className="w-full max-w-3xl mx-auto"
+                      >
+                        <div className="flex flex-col gap-6">
+                          <div className="flex items-center gap-4">
+                            <div className="h-[1px] w-8 bg-retro-coral/40" />
+                            <span className="font-mono text-[9px] font-black uppercase text-retro-coral tracking-[0.3em]">
+                              {strategyData.find(s => s.id === activeStrategyFolder)?.context}
+                            </span>
+                          </div>
+                          
+                          <div className="flex flex-col gap-6 pl-4 border-l-2 border-retro-brown/5">
+                            <h3 className="font-display text-xl md:text-3xl italic font-bold text-retro-brown leading-tight">
+                              {strategyData.find(s => s.id === activeStrategyFolder)?.title}
+                            </h3>
+                            
+                            <p className="font-display text-base md:text-xl leading-relaxed text-retro-brown/80 italic font-medium">
+                              {strategyData.find(s => s.id === activeStrategyFolder)?.content}
+                            </p>
+                          </div>
+
+                          <div className="flex items-center justify-end mt-8 pt-6 border-t border-retro-brown/5">
+                            <div className="flex gap-1">
+                              <div className="w-1 h-1 bg-retro-brown/20 rounded-full" />
+                              <div className="w-1 h-1 bg-retro-brown/20 rounded-full" />
+                              <div className="w-1 h-1 bg-retro-brown/20 rounded-full" />
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                 </div>
+
+                 {/* PRINT-ONLY STRATEGY LIST */}
+                 <div className="hidden print:flex flex-col gap-10 mt-6">
+                   {strategyData.map((item) => (
+                     <div key={item.id} className="flex flex-col gap-4 border-l-4 border-retro-coral pl-6 break-inside-avoid">
+                       <span className="font-mono text-[10px] font-bold text-retro-coral tracking-widest">{item.context}</span>
+                       <h3 className="font-display text-2xl font-bold italic">{item.title}</h3>
+                       <p className="text-sm leading-relaxed text-retro-brown/80">{item.content}</p>
+                     </div>
+                   ))}
+                 </div>
+            </div>
           </div>
         </RetroWindow>
       </section>
@@ -689,7 +848,7 @@ export default function App() {
       {/* 6. IYNA MAGAZINE (SPECIAL) */}
       <section id="magazine" className="relative">
         <div className="grid lg:grid-cols-[1fr_2fr] gap-12">
-          <div className="flex flex-col gap-8 justify-center order-2 lg:order-1">
+          <div className="flex flex-col gap-8 justify-center order-2 lg:order-1 break-inside-avoid">
             <div className="flex flex-col gap-6">
               <div className="flex items-center gap-3">
                 <BookOpen className="w-8 h-8 text-retro-brown" />
@@ -698,19 +857,19 @@ export default function App() {
               <h2 className="font-display font-bold italic text-5xl md:text-7xl underline decoration-retro-yellow decoration-4 underline-offset-8">IYNA Magazine</h2>
             </div>
             <p className="text-sm font-medium leading-relaxed opacity-90 max-w-lg">
-              Lead Editorial Design for Volume 12 of the International Youth Neuroscience Association magazine. My contribution focused on the intersection of scientific information and expressive art direction.
+              Designed the visual identity and layout for <span className="italic font-bold">three issues of the International Youth Neuroscience Association magazine</span>, translating neuroscience content into a cohesive editorial system with clean hierarchy, typography, and image direction.
             </p>
             <div className="flex flex-col gap-3">
                <span className="font-mono text-[10px] font-bold opacity-40 uppercase tracking-widest">Core Technicals</span>
                <div className="flex flex-wrap gap-2">
-                 {["Grid Systems", "Art Direction", "InDesign", "Neural Art"].map(tag => (
+                 {["Publication Design", "Typography", "Art Direction", "Visual Hierarchy"].map(tag => (
                    <span key={tag} className="px-3 py-1 bg-retro-yellow retro-border rounded-sm text-[10px] font-mono font-bold uppercase">{tag}</span>
                  ))}
                </div>
             </div>
           </div>
 
-          <div className="order-1 lg:order-2">
+          <div className="order-1 lg:order-2 no-print">
             <RetroWindow title="EDITORIAL_VIEWER / OPEN_BOOK" headerColor="bg-retro-brown" className="md:p-0!">
               <div className="relative aspect-[16/10] bg-retro-brown/10 p-4 md:p-12 flex items-center justify-center overflow-hidden pinstripe-bg">
                 
@@ -786,6 +945,19 @@ export default function App() {
               </div>
             </RetroWindow>
           </div>
+          
+          {/* IYNA MAGAZINE PRINT VIEW: SHOWS ALL SPREADS */}
+          <div className="hidden print:grid grid-cols-2 gap-8 mt-8 col-span-2">
+            {magazineSpreads.map((spread, idx) => (
+              <div key={spread.id} className="flex flex-col gap-2 break-inside-avoid">
+                <span className="font-mono text-[8px] font-bold opacity-60">Spread {idx+1}: {spread.title}</span>
+                <div className="flex bg-white retro-border shadow-sm aspect-[1.4/1]">
+                  <img src={spread.left} className="w-1/2 object-cover border-r border-retro-brown/10" referrerPolicy="no-referrer" />
+                  <img src={spread.right} className="w-1/2 object-cover" referrerPolicy="no-referrer" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -854,7 +1026,7 @@ export default function App() {
             </div>
             
             {/* Scroll Progress Bar */}
-            <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none w-full max-w-[200px]">
+            <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none w-full max-w-[200px] no-print">
                <div className="w-full h-1 bg-retro-brown/10 overflow-hidden rounded-full">
                   <motion.div 
                     style={{ width: `${snippetScrollProgress}%` }}
@@ -880,7 +1052,7 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10 bg-retro-pink/40 backdrop-blur-xl pinstripe-bg"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10 bg-retro-pink/40 backdrop-blur-xl pinstripe-bg no-print"
           >
             {/* Background Clutter / Messy Elements */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30 select-none">
@@ -1015,7 +1187,7 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-retro-brown/80 backdrop-blur-sm cursor-zoom-out"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-retro-brown/80 backdrop-blur-sm cursor-zoom-out no-print"
             onClick={() => setSelectedSnippet(null)}
           >
             <motion.div 
@@ -1050,11 +1222,11 @@ export default function App() {
           <div className="flex flex-col gap-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
               <div className="flex flex-col gap-2">
-                <span className="font-mono text-[10px] font-bold bg-retro-yellow px-2 py-1 inline-block w-fit retro-border rounded-sm uppercase tracking-widest leading-none">Photo_Log // 2024</span>
-                <h2 className="font-display italic text-6xl md:text-8xl leading-none">Vietnam Archive</h2>
+                <span className="font-mono text-[10px] font-bold bg-retro-yellow px-2 py-1 inline-block w-fit retro-border rounded-sm uppercase tracking-widest leading-none">PHOTO_LOG // 2026</span>
+                <h2 className="font-display italic text-4xl md:text-6xl leading-none whitespace-nowrap">Vietnam Archive</h2>
               </div>
-              <p className="max-w-xs md:text-right font-mono text-[10px] font-bold uppercase tracking-widest opacity-60 leading-relaxed">
-                A tactile collage of moments captured across Vietnam. Click and nudge the prints to reveal hidden layers.
+              <p className="max-w-xs md:text-right font-mono text-[10px] font-bold uppercase tracking-widest opacity-60 leading-relaxed text-balance">
+                A collage of moments captured across Vietnam. Drag and drop to interact, double-click to expand!
               </p>
             </div>
 
@@ -1136,7 +1308,7 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="absolute bottom-6 right-6 flex items-center gap-3 bg-white/80 backdrop-blur-md px-4 py-2 retro-border shadow-sm z-50 pointer-events-none opacity-0 group-hover/gallery:opacity-100 transition-opacity">
+              <div className="absolute bottom-6 right-6 flex items-center gap-3 bg-white/80 backdrop-blur-md px-4 py-2 retro-border shadow-sm z-50 pointer-events-none opacity-0 group-hover/gallery:opacity-100 transition-opacity no-print">
                 <div className="w-2 h-2 rounded-full bg-retro-coral animate-ping" />
                 <span className="font-mono text-[9px] font-black uppercase text-retro-brown tracking-widest">Nudge to Move // Double Click to Inspect</span>
               </div>
@@ -1174,36 +1346,36 @@ export default function App() {
             <p className="text-sm font-mono font-bold uppercase tracking-[0.3em] opacity-40 mt-4">Available for Social Media Helper roles</p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-8 z-10 w-full">
-            <button 
-              onClick={() => {
-                navigator.clipboard.writeText("vntuwo2-c@my.cityu.edu.hk");
-                setCopied(true);
-                setTimeout(() => setCopied(false), 2000);
-              }}
-              className="group flex-1 max-w-xs flex items-center justify-between bg-retro-brown text-retro-pink px-8 py-5 retro-border border-retro-brown hover:bg-retro-coral transition-colors cursor-pointer"
-            >
-              <span className="font-display font-bold text-xl italic">{copied ? 'Email Copied!' : 'Get In Touch'}</span>
-              <Mail className="w-6 h-6 group-hover:scale-125 transition-transform" />
-            </button>
-            <a href="https://www.instagram.com/vladyanetaniaa/" target="_blank" rel="noopener noreferrer" className="group flex-1 max-w-xs flex items-center justify-between bg-white retro-border text-retro-brown px-8 py-5 hover:bg-retro-yellow transition-colors">
-              <span className="font-display font-bold text-xl italic italic">Instagram</span>
-              <Instagram className="w-6 h-6 group-hover:rotate-12 transition-transform" />
-            </a>
-            <button 
-              onClick={() => {
-                try {
-                  window.print();
-                } catch (e) {
-                  alert("To print or save as PDF, please open the application in a 'New Tab' using the icon in the top right corner of the preview!");
-                }
-              }}
-              className="no-print group flex-1 max-w-xs flex items-center justify-between bg-retro-coral text-white px-8 py-5 retro-border border-retro-brown hover:bg-retro-brown hover:text-retro-pink transition-colors cursor-pointer"
-            >
-              <span className="font-display font-bold text-xl italic">Get PDF version!</span>
-              <Monitor className="w-6 h-6 group-hover:scale-110 transition-transform" />
-            </button>
-          </div>
+            <div className="flex flex-wrap justify-between gap-8 z-10 w-full no-print">
+              <button 
+                onClick={() => {
+                  navigator.clipboard.writeText("vntuwo2-c@my.cityu.edu.hk");
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000);
+                }}
+                className="group flex-1 max-w-xs flex items-center justify-between bg-retro-brown text-retro-pink px-8 py-5 retro-border border-retro-brown hover:bg-retro-coral transition-colors cursor-pointer"
+              >
+                <span className="font-display font-bold text-xl italic">{copied ? 'Email Copied!' : 'Get In Touch'}</span>
+                <Mail className="w-6 h-6 group-hover:scale-125 transition-transform" />
+              </button>
+              <a href="https://www.instagram.com/vladyanetaniaa/" target="_blank" rel="noopener noreferrer" className="group flex-1 max-w-xs flex items-center justify-between bg-white retro-border text-retro-brown px-8 py-5 hover:bg-retro-yellow transition-colors">
+                <span className="font-display font-bold text-xl italic">Instagram</span>
+                <Instagram className="w-6 h-6 group-hover:rotate-12 transition-transform" />
+              </a>
+              <button 
+                onClick={() => {
+                  try {
+                    window.print();
+                  } catch (e) {
+                    alert("To print or save as PDF, please open the application in a 'New Tab' using the icon in the top right corner of the preview!");
+                  }
+                }}
+                className="group flex-1 max-w-xs flex items-center justify-between bg-retro-coral text-white px-8 py-5 retro-border border-retro-brown hover:bg-retro-brown hover:text-retro-pink transition-colors cursor-pointer"
+              >
+                <span className="font-display font-bold text-xl italic">Get PDF version!</span>
+                <Monitor className="w-6 h-6 group-hover:scale-110 transition-transform" />
+              </button>
+            </div>
 
           <div className="flex flex-col items-center gap-8 mt-12 z-10 w-full">
              <div className="w-full h-px bg-retro-brown opacity-20" />

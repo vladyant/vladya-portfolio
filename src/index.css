@@ -62,7 +62,7 @@
 @media print {
   @page {
     size: A4;
-    margin: 10mm;
+    margin: 15mm 10mm;
   }
 
   /* Reset layout for print */
@@ -71,11 +71,17 @@
     color: #3D2B1F !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
-
+  
   .min-h-screen {
     min-height: auto !important;
     padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
   }
 
   /* Hide screen-only UI */
@@ -97,17 +103,24 @@
 
   /* Specific section handling */
   section {
-    break-inside: avoid;
-    page-break-inside: avoid;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
     margin-bottom: 4rem !important;
     padding: 0 !important;
-    gap: 1.5rem !important;
+    display: block !important;
+  }
+
+  #thumbnails, #magazine, #experiments, #contact {
+    break-before: page !important;
+    margin-top: 0 !important;
   }
 
   #hero {
     padding-top: 0 !important;
-    gap: 2rem !important;
+    margin-top: 0 !important;
     height: auto !important;
+    break-after: avoid;
+    margin-bottom: 5rem !important;
   }
 
   .max-w-7xl {
@@ -122,12 +135,38 @@
     box-shadow: none !important;
   }
 
+  .retro-window {
+    border: 2px solid #3D2B1F !important;
+    background: white !important;
+    break-inside: avoid !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .retro-window-header {
+    background-color: #3D2B1F !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 0.5rem 1rem !important;
+  }
+
   .retro-shadow, .retro-shadow-sm, .shadow-xl, .shadow-2xl, .shadow {
     box-shadow: none !important;
   }
 
+  /* Force visibility of hidden elements specifically revealed for print */
+  .hidden.print\:block {
+    display: block !important;
+  }
+  .hidden.print\:grid {
+    display: grid !important;
+  }
+  .hidden.print\:flex {
+    display: flex !important;
+  }
+
   /* Ensure text is readable */
-  p, span, h1, h2, h3 {
+  p, span, h1, h2, h3, h4 {
     color: #3D2B1F !important;
   }
 
@@ -140,44 +179,108 @@
   #snippet-scroll {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: 1rem !important;
-    padding-bottom: 0 !important;
+    gap: 1.5rem !important;
+    padding: 1rem 0 !important;
+  }
+  
+  #snippet-scroll > * {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    width: 100% !important;
+    margin: 0 !important;
   }
 
-  /* Scale images */
+  /* Scale images intelligently */
   img {
-    max-height: 400px !important;
+    max-height: 500px !important;
     width: auto !important;
     max-width: 100% !important;
     display: block !important;
     margin: 0 auto !important;
     break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Grid handling */
+  .grid {
+    display: grid !important;
+    gap: 2rem !important;
+  }
+
+  /* Force 1-2 columns for print to save space and maintain scale */
+  .grid-cols-1, .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* Elements that should stay in one column */
+  #hero .flex-col, #hero .md\:flex-row {
+     display: flex !important;
+     flex-direction: row !important;
+     align-items: flex-start !important;
+     gap: 3rem !important;
+  }
+  #hero .max-w-2xl {
+    flex: 2 !important;
+  }
+  #hero .w-full.md\:w-\[540px\] {
+    flex: 1 !important;
+    min-width: 250px !important;
+  }
+  #hero img {
+    max-width: 100% !important;
+  }
+
+  #about .grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Vietnam Archive Collage - Flatten for print */
+  #experiments [ref="vietnamConstraintsRef"], 
+  #experiments .relative.cursor-crosshair {
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1.5rem !important;
+    padding: 1rem !important;
+    background: none !important;
+    overflow: visible !important;
+  }
+
+  #experiments .absolute {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    break-inside: avoid !important;
+  }
+  
+  #experiments .group\/photo {
+    box-shadow: none !important;
+    border: 2px solid #3D2B1F !important;
   }
 
   /* Prevent awkward breaks */
   .retro-window-header {
-    background-color: #FFE082 !important; /* Muted yellow header */
-    border-bottom: 2px solid #3D2B1F !important;
+    break-after: avoid;
   }
 
-  .grid {
-    display: block !important;
-  }
-
-  .grid > * {
-    margin-bottom: 2rem;
-    width: 100% !important;
-    break-inside: avoid;
-  }
-
-  /* Contact section adjustment */
-  #contact {
-    margin-top: 2rem;
-  }
-
-  /* Components */
-  .retro-window-header, .project-card, .poster-card {
+  .retro-window, .project-card, .poster-card {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
+
+  /* Spacing cleanup */
+  .gap-24 { gap: 4rem !important; }
+  .pt-20 { padding-top: 0 !important; }
+  .pb-24 { padding-bottom: 4rem !important; }
+  .mb-24 { margin-bottom: 4rem !important; }
+
+  #contact {
+    margin-top: 4rem;
+    break-before: page;
+  }
 }
+
