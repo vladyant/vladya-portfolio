@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Libre Baskerville", serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  --color-retro-pink: #F4D0D0; /* Background */
+  --color-retro-brown: #3D2B1F; /* Main text and outlines */
+  --color-retro-cream: #FFFDF5; /* Window background */
+  --color-retro-coral: #FF7F50; /* Primary accent */
+  --color-retro-yellow: #FFE082; /* Tag accent */
+  --color-retro-orange: #E67E22; /* Deep accent */
+}
+
+@layer base {
+  body {
+    @apply bg-retro-pink text-retro-brown font-sans selection:bg-retro-coral/30;
+  }
+}
+
+@layer utilities {
+  .retro-shadow {
+    box-shadow: 6px 6px 0px 0px #3D2B1F;
+  }
+  .retro-shadow-sm {
+    box-shadow: 4px 4px 0px 0px #3D2B1F;
+  }
+  .retro-border {
+    border: 3px solid #3D2B1F;
+  }
+  .retro-border-thin {
+    border: 1px solid #3D2B1F;
+  }
+  .pinstripe-bg {
+    background-image: radial-gradient(#3D2B1F33 0.8px, transparent 0.8px);
+    background-size: 24px 24px;
+    background-color: #FDFBF7;
+  }
+  .marquee-container {
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  /* Reset layout for print */
+  body {
+    background-color: white !important;
+    color: #3D2B1F !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .min-h-screen {
+    min-height: auto !important;
+    padding: 0 !important;
+  }
+
+  /* Hide screen-only UI */
+  .sticky,
+  header,
+  footer,
+  .no-print,
+  button:not(.print-visible),
+  nav,
+  .interaction-hint,
+  .marquee-container,
+  [role="button"],
+  .animate-pulse,
+  .animate-bounce,
+  .animate-marquee,
+  .animate-spin-slow {
+    display: none !important;
+  }
+
+  /* Specific section handling */
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 4rem !important;
+    padding: 0 !important;
+    gap: 1.5rem !important;
+  }
+
+  #hero {
+    padding-top: 0 !important;
+    gap: 2rem !important;
+    height: auto !important;
+  }
+
+  .max-w-7xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Retro containers in print */
+  .retro-border {
+    border-width: 2px !important;
+    box-shadow: none !important;
+  }
+
+  .retro-shadow, .retro-shadow-sm, .shadow-xl, .shadow-2xl, .shadow {
+    box-shadow: none !important;
+  }
+
+  /* Ensure text is readable */
+  p, span, h1, h2, h3 {
+    color: #3D2B1F !important;
+  }
+
+  /* Fix for horizontal scrolls in print */
+  .overflow-x-auto {
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  #snippet-scroll {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 1rem !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Scale images */
+  img {
+    max-height: 400px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    display: block !important;
+    margin: 0 auto !important;
+    break-inside: avoid !important;
+  }
+
+  /* Prevent awkward breaks */
+  .retro-window-header {
+    background-color: #FFE082 !important; /* Muted yellow header */
+    border-bottom: 2px solid #3D2B1F !important;
+  }
+
+  .grid {
+    display: block !important;
+  }
+
+  .grid > * {
+    margin-bottom: 2rem;
+    width: 100% !important;
+    break-inside: avoid;
+  }
+
+  /* Contact section adjustment */
+  #contact {
+    margin-top: 2rem;
+  }
+
+  /* Components */
+  .retro-window-header, .project-card, .poster-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
